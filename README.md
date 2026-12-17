@@ -4,11 +4,11 @@ Aplicación Android para planificar 14 platos semanales sin repetir y generar la
 
 <img src="docs/vista.png" width="280" alt="Menú semanal en Android">
 
-## Mesa semanal 1.3
+## Mesa semanal 1.4
 
 [Descargar la última versión para Android](https://github.com/xclanderx/Menu-Semanal/releases/latest)
 
-Instala la 1.3 sobre la versión anterior sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
+Instala la 1.4 sobre la versión anterior sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
 
 ## Instalación y uso
 
@@ -19,6 +19,10 @@ Pulsa el perfil de la esquina superior para elegir dieta, sano, equilibrado o si
 El menú y la lista se calculan localmente con 291 fichas de Recetas de Escándalo, PequeRecetas, Directo al Paladar y Bon Viveur. Es un catálogo integrado, sin actualizaciones automáticas. Los perfiles son selecciones culinarias orientativas. Dieta no calcula calorías. Revisa ingredientes, alergias y cantidades originales. Las fracciones se escalan según las raciones publicadas y se mantienen las unidades que no se pueden sumar entre sí. Las medidas no especificadas aparecen como «al gusto». Se omite el agua de la compra.
 
 ## Comprar
+
+**Cesta automática (beta)** es opcional. En la app oficial de la tienda, inicia sesión, selecciona tu zona y abre el buscador. En Mesa selecciona la cadena, pulsa **Buscar y añadir** y revisa el aviso. Si aceptas, activa **Mesa · Cesta automática** en Accesibilidad. Vuelve a Mesa y pulsa de nuevo para iniciar. Si Android impide habilitar el servicio, puedes seguir usando la compra guiada.
+
+Durante la sesión el servicio lee los controles visibles de la tienda seleccionada, introduce las búsquedas y pulsa Añadir una vez en la primera ficha compatible por ingrediente. Requiere que la tienda exponga esos controles a Android. No tiene compatibilidad verificada en dispositivos físicos. El botón Parar corta la sesión. El informe local registra las pulsaciones, sin comprobar la cesta. Verifica los productos, posibles alérgenos, cantidades y precios antes de confirmar el pedido en la tienda. La automatización no realiza pagos. Puedes desactivar el servicio en Accesibilidad.
 
 Marca lo que ya tienes y entra en **Comprar en supermercado**. Selecciona la cadena y pulsa **Comprar con mi lista**. La tienda online se abre en una vista separada con los pendientes arriba. Selecciona tu zona y usa **Buscar**. En Mercadona se abre la página de resultados. En las demás tiendas se intenta escribir el ingrediente en un buscador visible. Si no se detecta, el nombre se copia para pegarlo. Añade el producto y pulsa **Siguiente**. Este botón solo avanza, sin marcar productos ni confirmar pedidos. **Lista** permite elegir otro artículo. Algunas tiendas bloquean navegadores integrados o exigen iniciar sesión de nuevo. En ese caso usa la app oficial con el teclado de compra.
 

@@ -57,7 +57,7 @@ function settings(){return backBtn+`<h1>Planificar semana</h1><label>Tipo de men
 <div class="box"><p><b>Sano</b> prioriza legumbres, verduras y pescado.</p><p><b>Equilibrado</b> combina estos grupos con más opciones de carne y pasta.</p><p><b>Dieta</b> limita la selección a platos sencillos con más vegetales y preparaciones ligeras. Sin objetivo calórico ni personalización médica.</p><p><b>Sin restricciones</b> incluye también fritos y platos más contundentes.</p></div>
 <label class="row"><input id="regen" type="checkbox" style="width:22px;height:22px;margin:6px">Generar 14 platos nuevos</label>
 <p class="hint">Al cambiar de perfil se genera otra semana. Cualquier cambio reinicia los productos marcados. Las preferencias se usarán en las semanas nuevas.</p><button class="dark" onclick="change()">Guardar semana</button>
-<div class="box"><h3>Mesa semanal · v${window.Mesa?.version()||'1.3'}</h3><p>Al abrir la aplicación se comprueban las novedades en GitHub cada seis horas como máximo. Tus menús y tu lista se quedan en tu móvil.</p><button class="pill wide" style="background:white" onclick="Mesa.update()">Buscar actualizaciones</button></div>`}
+<div class="box"><h3>Mesa semanal · v${window.Mesa?.version()||'1.4'}</h3><p>Al abrir la aplicación se comprueban las novedades en GitHub cada seis horas como máximo. Tus menús y tu lista se quedan en tu móvil.</p><button class="pill wide" style="background:white" onclick="Mesa.update()">Buscar actualizaciones</button></div>`}
 
 function library(){return (slot>=0?backBtn:'')+'<h1>'+(slot>=0?'Cambiar plato':'Recetario')+'</h1><p>'+(slot>=0?profiles[w.level]+' · Se excluyen los platos de la semana.':db.length+' recetas de cuatro webs de cocina')+'</p><input type="search" id="query" placeholder="Buscar plato o ingrediente" oninput="filter=this.value;results()"><div id="found"></div>'}
 function results(){
@@ -95,7 +95,7 @@ function keyboardPanel(){
  <button class="pill wide" style="background:white" onclick="keyboardStep(${status})">${['Activar teclado','Elegir teclado','Abrir '+shops[shop][0]+' ↗'][status]}</button>
  <details><summary>Cómo usarlo</summary><p>Toca un producto para escribir su nombre en el buscador. Selecciona el formato y añádelo a la cesta. «Insertar lista» sirve para campos que acepten varias líneas.</p><p>Pulsa «Cambiar teclado» antes de iniciar sesión o pagar. Mesa no registra pulsaciones.</p></details>`
 }
-function refreshKeyboard(){if($('keyboardPanel'))$('keyboardPanel').innerHTML=keyboardPanel()}
+function refreshKeyboard(){if($('keyboardPanel'))$('keyboardPanel').innerHTML=keyboardPanel();if($('report'))$('report').textContent=window.Mesa?.report?.()||''}
 window.addEventListener('focus',refreshKeyboard)
 function keyboardStep(status){
  if(window.Mesa?.keyboardStatus()!==status){refreshKeyboard();return}
@@ -107,7 +107,12 @@ function storePage(){
  return backBtn+`<h1>Supermercado</h1><p>${left} productos pendientes</p>
 <div class="chips">${shops.map(([s],i)=>'<button class="pill '+(i===shop?'chosen':'')+'" onclick="saved.shop=shop='+i+';render(false)">'+s+'</button>').join('')}</div>
 <div class="box">
-<h2>Compra guiada</h2>
+<h2>Cesta automática · Beta</h2>
+<p>Abre primero la app de ${name}, elige tu zona y deja visible el buscador. Vuelve aquí para iniciar. Requiere Accesibilidad y controles compatibles.</p>
+<button class="dark" onclick="Mesa.automatic(shops[shop][1])" ${left?'':'disabled'}>Buscar y añadir en ${name}</button>
+<p>Un envase por ingrediente. Revisa coincidencias, cantidades y precios antes de pagar. No reinicies sin comprobar duplicados.</p>
+<details><summary>Informe de la última sesión</summary><p id="report" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(window.Mesa?.report?.()||'')}</p></details></div>
+<div class="box"><h2>Compra guiada</h2>
 <p>Abre la web de ${name} con la lista encima. Elige tu zona y pulsa Buscar. Añade el formato que quieras y pulsa Siguiente. Lista permite saltar a otro ingrediente.</p>
 <button class="dark" onclick="send('guided')" ${left?'':'disabled'}>Comprar con mi lista</button>
 <p class="hint">La cesta y el acceso pueden ser distintos de los de la app. Si la tienda bloquea el navegador integrado, usa su app con el teclado de compra.</p>

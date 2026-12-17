@@ -108,6 +108,20 @@ public class Main extends Activity {
   }
  }
  public class Bridge{
+  @JavascriptInterface public String report(){return getSharedPreferences("mesa",0).getString("report","");}
+  @JavascriptInterface public void automatic(String pkg){runOnUiThread(()->{
+   if(!java.util.Arrays.asList(Cesta.packages.split(" ")).contains(pkg))return;
+   Intent launch=getPackageManager().getLaunchIntentForPackage(pkg);
+   if(launch==null){Toast.makeText(Main.this,"Instala la app de esta tienda o usa Compra guiada.",Toast.LENGTH_LONG).show();return;}
+   boolean ready=Cesta.service!=null;
+   new AlertDialog.Builder(Main.this).setTitle("Cesta automática")
+    .setMessage("Mesa usa Accesibilidad para leer los controles visibles de la tienda elegida, escribir búsquedas y pulsar Añadir. Los datos se procesan en el móvil. La tienda recibe las búsquedas. Puedes parar en cualquier momento.\n\n"+(ready?"Se intentará añadir un envase del primer resultado compatible por ingrediente. Puede haber errores o duplicados si ya tienes productos. Revisa precios y cantidades. No se realizará el pedido.":"Si aceptas, activa Mesa · Cesta automática en Accesibilidad y vuelve para iniciar la compra."))
+    .setNegativeButton("Cancelar",null).setPositiveButton(ready?"Iniciar":"Aceptar y abrir ajustes",(d,i)->{
+     if(!ready){show(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));return;}
+     Cesta svc=Cesta.service;
+     if(svc!=null&&launch(launch))svc.start(pkg,getSharedPreferences("mesa",0).getString("items","[]"));
+    }).show();
+  });}
   @JavascriptInterface public int keyboardStatus(){
    InputMethodManager manager=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
    String current=Settings.Secure.getString(getContentResolver(),Settings.Secure.DEFAULT_INPUT_METHOD);
