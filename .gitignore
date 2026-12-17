@@ -1,0 +1,21 @@
+# Firma local y secretos
+*.jks
+*.keystore
+*.pass
+*.pem
+*.p12
+.env*
+local.properties
+
+# Compilaciones
+obj-*/
+*.apk
+*.idsig
+*.aab
+*.class
+*.dex
+.gradle/
+build/
+.idea/
+*.iml
+Thumbs.db
