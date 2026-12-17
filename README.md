@@ -4,11 +4,11 @@ Aplicación Android para planificar 14 platos semanales sin repetir y generar la
 
 <img src="docs/vista.png" width="280" alt="Menú semanal en Android">
 
-## Mesa semanal 1.2
+## Mesa semanal 1.3
 
 [Descargar la última versión para Android](https://github.com/xclanderx/Menu-Semanal/releases/latest)
 
-Instala la 1.2 sobre la versión anterior sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
+Instala la 1.3 sobre la versión anterior sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
 
 ## Instalación y uso
 
@@ -20,7 +20,7 @@ El menú y la lista se calculan localmente con 291 fichas de Recetas de Escánda
 
 ## Comprar
 
-Marca lo que ya tienes y entra en **Comprar en supermercado**. **Compartir lista** abre el selector de Android y **Copiar lista** guarda los pendientes en el portapapeles. La opción de enviar texto directamente solo aparece cuando Android detecta que la tienda lo acepta. Aceptar texto no implica que la tienda rellene el carrito.
+Marca lo que ya tienes y entra en **Comprar en supermercado**. Selecciona la cadena y pulsa **Comprar con mi lista**. La tienda online se abre en una vista separada con los pendientes arriba. Selecciona tu zona y usa **Buscar**. En Mercadona se abre la página de resultados. En las demás tiendas se intenta escribir el ingrediente en un buscador visible. Si no se detecta, el nombre se copia para pegarlo. Añade el producto y pulsa **Siguiente**. Este botón solo avanza, sin marcar productos ni confirmar pedidos. **Lista** permite elegir otro artículo. Algunas tiendas bloquean navegadores integrados o exigen iniciar sesión de nuevo. En ese caso usa la app oficial con el teclado de compra.
 
 En **Comprar por producto**, pulsa **Buscar** para abrir los resultados de Mercadona. Para las demás tiendas, **Copiar y abrir** copia el nombre del artículo y abre la aplicación o web. Pégalo en el buscador y elige el formato. Vuelve a Mesa para marcarlo. Solo se comparte el nombre del producto elegido al hacer la búsqueda.
 

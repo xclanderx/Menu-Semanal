@@ -134,6 +134,9 @@ public class Main extends Activity {
   });}
   @JavascriptInterface public void send(String data,String pkg,String url,String mode){runOnUiThread(()->{
    if(!url.startsWith("https://"))return;
+   if(mode.equals("guided")){
+    show(new Intent(Main.this,Tienda.class).putExtra("base",url));return;
+   }
    if(mode.equals("open")){openShop(pkg,url);return;}
    if(data.trim().isEmpty()){Toast.makeText(Main.this,"No quedan productos pendientes",Toast.LENGTH_LONG).show();return;}
    if(mode.equals("share")){show(Intent.createChooser(textIntent(data),"Compartir lista de la compra"));return;}

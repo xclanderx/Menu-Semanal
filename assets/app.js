@@ -57,7 +57,7 @@ function settings(){return backBtn+`<h1>Planificar semana</h1><label>Tipo de men
 <div class="box"><p><b>Sano</b> prioriza legumbres, verduras y pescado.</p><p><b>Equilibrado</b> combina estos grupos con más opciones de carne y pasta.</p><p><b>Dieta</b> limita la selección a platos sencillos con más vegetales y preparaciones ligeras. Sin objetivo calórico ni personalización médica.</p><p><b>Sin restricciones</b> incluye también fritos y platos más contundentes.</p></div>
 <label class="row"><input id="regen" type="checkbox" style="width:22px;height:22px;margin:6px">Generar 14 platos nuevos</label>
 <p class="hint">Al cambiar de perfil se genera otra semana. Cualquier cambio reinicia los productos marcados. Las preferencias se usarán en las semanas nuevas.</p><button class="dark" onclick="change()">Guardar semana</button>
-<div class="box"><h3>Mesa semanal · v${window.Mesa?.version()||'1.2'}</h3><p>Al abrir la aplicación se comprueban las novedades en GitHub cada seis horas como máximo. Tus menús y tu lista se quedan en tu móvil.</p><button class="pill wide" style="background:white" onclick="Mesa.update()">Buscar actualizaciones</button></div>`}
+<div class="box"><h3>Mesa semanal · v${window.Mesa?.version()||'1.3'}</h3><p>Al abrir la aplicación se comprueban las novedades en GitHub cada seis horas como máximo. Tus menús y tu lista se quedan en tu móvil.</p><button class="pill wide" style="background:white" onclick="Mesa.update()">Buscar actualizaciones</button></div>`}
 
 function library(){return (slot>=0?backBtn:'')+'<h1>'+(slot>=0?'Cambiar plato':'Recetario')+'</h1><p>'+(slot>=0?profiles[w.level]+' · Se excluyen los platos de la semana.':db.length+' recetas de cuatro webs de cocina')+'</p><input type="search" id="query" placeholder="Buscar plato o ingrediente" oninput="filter=this.value;results()"><div id="found"></div>'}
 function results(){
@@ -103,12 +103,15 @@ function keyboardStep(status){
  else Mesa.keyboard(status===0)
 }
 function storePage(){
- let [name,pkg]=shops[shop],can=window.Mesa?.acceptsText(pkg),a=rows(),left=pending().length
+ let [name,pkg]=shops[shop],a=rows(),left=pending().length
  return backBtn+`<h1>Supermercado</h1><p>${left} productos pendientes</p>
 <div class="chips">${shops.map(([s],i)=>'<button class="pill '+(i===shop?'chosen':'')+'" onclick="saved.shop=shop='+i+';render(false)">'+s+'</button>').join('')}</div>
 <div class="box">
-${can?'<p>'+name+' admite texto. Comprueba en la tienda qué productos reconoce antes de hacer el pedido.</p>':'<p>Android no encuentra una app de '+name+' que acepte la lista. Puedes compartirla con otra app o usar los productos de abajo.</p>'}
-${left?(can?'<button class="dark" onclick="send(\'direct\')">Enviar texto a '+name+' ↗</button>':'')+`<div class="row"><button class="pill" style="background:white" onclick="send('share')">Compartir lista</button><button class="pill" style="background:white" onclick="copy()">Copiar lista</button></div>`:'<b>Compra completada</b>'}
+<h2>Compra guiada</h2>
+<p>Abre la web de ${name} con la lista encima. Elige tu zona y pulsa Buscar. Añade el formato que quieras y pulsa Siguiente. Lista permite saltar a otro ingrediente.</p>
+<button class="dark" onclick="send('guided')" ${left?'':'disabled'}>Comprar con mi lista</button>
+<p class="hint">La cesta y el acceso pueden ser distintos de los de la app. Si la tienda bloquea el navegador integrado, usa su app con el teclado de compra.</p>
+${left?`<div class="row"><button class="pill" style="background:white" onclick="send('share')">Compartir lista</button><button class="pill" style="background:white" onclick="copy()">Copiar lista</button></div>`:'<b>Compra completada</b>'}
 </div>
 <button class="dark" onclick="send('open')">Abrir ${name} ↗</button>
 <p class="hint">Abrir la tienda no añade productos al carrito. ${shop===7?'Lidl Plus puede limitarse a ofertas y compra presencial.':''}</p>

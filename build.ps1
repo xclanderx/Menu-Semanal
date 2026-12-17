@@ -13,7 +13,7 @@ $b="obj-"+[guid]::NewGuid().ToString('N').Substring(0,7)
 New-Item -ItemType Directory -Path "$b\bin" | Out-Null
 Invoke-BuildStep "$bt\aapt2.exe" @('compile','--dir','res','-o',"$b\res.zip")
 Invoke-BuildStep "$bt\aapt2.exe" @('link','-I',$jar,'--manifest','AndroidManifest.xml','-A','assets','-o',"$b\raw.apk","$b\res.zip")
-Invoke-BuildStep "$Jdk\bin\javac.exe" @('-encoding','UTF-8','-source','8','-target','8','-classpath',$jar,'-d',"$b\bin",'java\Main.java','java\Compra.java','java\Versions.java')
+Invoke-BuildStep "$Jdk\bin\javac.exe" @('-encoding','UTF-8','-source','8','-target','8','-classpath',$jar,'-d',"$b\bin",'java\Main.java','java\Compra.java','java\Versions.java','java\Tienda.java')
 Invoke-BuildStep "$Jdk\bin\jar.exe" @('cf',"$b\code.jar",'-C',"$b\bin",'.')
 Invoke-BuildStep "$bt\d8.bat" @('--min-api','26','--lib',$jar,'--output',$b,"$b\code.jar")
 Invoke-BuildStep "$Jdk\bin\jar.exe" @('uf',"$b\raw.apk",'-C',$b,'classes.dex')
