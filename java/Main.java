@@ -8,11 +8,63 @@ import android.view.inputmethod.*;
 import android.webkit.*;
 import android.widget.Toast;
 import android.provider.Settings;
+import java.net.*;
+import java.io.*;
+import org.json.*;
 
 public class Main extends Activity {
  WebView page;
+ boolean checking,manual;
+ String version;
+ static final String REPO="xclanderx/Menu-Semanal";
+ protected void onResume(){
+  super.onResume();
+  long elapsed=System.currentTimeMillis()-getSharedPreferences("mesa",0).getLong("checked",0);
+  if(elapsed<0||elapsed>=6*3600000L)checkUpdate(false);
+ }
+ void checkUpdate(boolean explicit){
+  manual|=explicit;
+  if(checking)return;
+  checking=true;
+  new Thread(()->{
+   String result=null;
+   try{
+    HttpURLConnection conn=(HttpURLConnection)new URL("https://api.github.com/repos/"+REPO+"/releases/latest").openConnection();
+    conn.setConnectTimeout(8000);conn.setReadTimeout(8000);conn.setUseCaches(false);
+    conn.setRequestProperty("User-Agent","Mesa-Semanal/"+version);
+    try(BufferedReader reader=new BufferedReader(new InputStreamReader(conn.getInputStream(),"UTF-8"))){
+     StringBuilder body=new StringBuilder();String line;
+     while((line=reader.readLine())!=null){body.append(line);if(body.length()>1000000)throw new IOException();}
+     JSONObject r=new JSONObject(body.toString());
+     String tag=r.getString("tag_name");
+     if(!tag.matches("v[0-9]+(\\.[0-9]+){1,3}")||r.getBoolean("draft")||r.getBoolean("prerelease"))throw new IOException();
+     String name="Mesa-semanal-"+tag+".apk";
+     JSONArray files=r.getJSONArray("assets");
+     for(int i=0;i<files.length();i++){
+      JSONObject f=files.getJSONObject(i);
+      if(name.equals(f.getString("name"))&&"uploaded".equals(f.getString("state"))&&f.getLong("size")>0){
+       result=Versions.newer(tag.substring(1),version)?tag:"";break;
+      }
+     }
+    }finally{conn.disconnect();}
+   }catch(Exception ignored){result=null;}
+   final String latest=result;
+   runOnUiThread(()->{
+    checking=false;boolean requested=manual;manual=false;
+    if(isFinishing()||isDestroyed()||!hasWindowFocus()&&!requested)return;
+    if(latest!=null)getSharedPreferences("mesa",0).edit().putLong("checked",System.currentTimeMillis()).apply();
+    if(latest!=null&&!latest.isEmpty()){
+     new AlertDialog.Builder(this).setTitle("Mesa semanal "+latest+" disponible")
+      .setMessage("Tienes la versión "+version+". Puedes descargar la actualización desde GitHub y abrir el APK para instalarla.")
+      .setPositiveButton("Descargar APK",(d,i)->show(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/"+REPO+"/releases/download/"+latest+"/Mesa-semanal-"+latest+".apk"))))
+      .setNegativeButton("Más tarde",null).show();
+    }else if(requested)Toast.makeText(this,latest==null?"No se pudo consultar GitHub. Inténtalo más tarde.":"Tienes la última versión ("+version+").",Toast.LENGTH_LONG).show();
+   });
+  }).start();
+ }
  public void onCreate(Bundle b){
   super.onCreate(b);
+  try{version=getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){throw new IllegalStateException(e);}
   page=new WebView(this);
   setContentView(page);
   getWindow().getDecorView().setSystemUiVisibility(8192|16);
@@ -32,6 +84,8 @@ public class Main extends Activity {
   try{startActivity(i);}catch(Exception e){Toast.makeText(this,"No se pudo abrir la aplicación",Toast.LENGTH_SHORT).show();}
  }
  public class Bridge{
+  @JavascriptInterface public String version(){return version;}
+  @JavascriptInterface public void update(){runOnUiThread(()->checkUpdate(true));}
   @JavascriptInterface public void list(String data){getSharedPreferences("mesa",0).edit().putString("items",data).apply();}
   @JavascriptInterface public void copy(String data){runOnUiThread(()->{
    ((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Compra",data));

@@ -56,7 +56,8 @@ function settings(){return backBtn+`<h1>Planificar semana</h1><label>Tipo de men
 <label>Comensales<select id="people">${Array.from({length:12},(_,i)=>'<option '+(w.people==i+1?'selected':'')+'>'+(i+1)+'</option>').join('')}</select></label>
 <div class="box"><p><b>Sano</b> prioriza legumbres, verduras y pescado.</p><p><b>Equilibrado</b> combina estos grupos con más opciones de carne y pasta.</p><p><b>Dieta</b> limita la selección a platos sencillos con más vegetales y preparaciones ligeras. Sin objetivo calórico ni personalización médica.</p><p><b>Sin restricciones</b> incluye también fritos y platos más contundentes.</p></div>
 <label class="row"><input id="regen" type="checkbox" style="width:22px;height:22px;margin:6px">Generar 14 platos nuevos</label>
-<p class="hint">Al cambiar de perfil se genera otra semana. Cualquier cambio reinicia los productos marcados. Las preferencias se usarán en las semanas nuevas.</p><button class="dark" onclick="change()">Guardar semana</button>`}
+<p class="hint">Al cambiar de perfil se genera otra semana. Cualquier cambio reinicia los productos marcados. Las preferencias se usarán en las semanas nuevas.</p><button class="dark" onclick="change()">Guardar semana</button>
+<div class="box"><h3>Mesa semanal · v${window.Mesa?.version()||'1.1'}</h3><p>Al abrir la aplicación se comprueban las novedades en GitHub cada seis horas como máximo. Tus menús y tu lista se quedan en tu móvil.</p><button class="pill wide" style="background:white" onclick="Mesa.update()">Buscar actualizaciones</button></div>`}
 
 function library(){return (slot>=0?backBtn:'')+'<h1>'+(slot>=0?'Cambiar plato':'Recetario')+'</h1><p>'+(slot>=0?profiles[w.level]+' · Se excluyen los platos de la semana.':db.length+' recetas de cuatro webs de cocina')+'</p><input type="search" id="query" placeholder="Buscar plato o ingrediente" oninput="filter=this.value;results()"><div id="found"></div>'}
 function results(){

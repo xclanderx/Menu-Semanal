@@ -4,7 +4,11 @@ Aplicación Android para planificar 14 platos semanales sin repetir y generar la
 
 <img src="docs/vista.png" width="280" alt="Menú semanal en Android">
 
-## Mesa semanal 1.0
+## Mesa semanal 1.1
+
+[Descargar la última versión para Android](https://github.com/xclanderx/Menu-Semanal/releases/latest)
+
+Instala la 1.1 sobre la 1.0 sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
 
 ## Instalación y uso
 
@@ -20,7 +24,7 @@ Marca los productos que ya tienes. Abre Comprar en supermercado, elige la cadena
 
 Como alternativa, activa el teclado opcional Mesa · Compra en los ajustes de Android, vuelve a Mesa y pulsa Elegir teclado. Abre la tienda. En su buscador, toca el ingrediente para escribir su nombre y buscarlo si el campo admite esa acción. En un campo de lista de varias líneas puedes insertar todos los pendientes. Revisa las coincidencias, tamaños de envase, cantidades y precios. El pedido y el pago los confirmas tú en la tienda. La disponibilidad depende de la cadena y del código postal. Lidl Plus puede servir solo para compra presencial.
 
-El teclado no tiene permiso de internet. No guarda pulsaciones ni consulta el contenido de los campos. Usa Cambiar teclado antes de identificarte o pagar. Puedes desactivarlo en los ajustes del sistema en cualquier momento. Las webs se abren fuera de Mesa.
+El permiso de internet se utiliza para consultar las versiones públicas en GitHub. El teclado no realiza peticiones de red, no guarda pulsaciones ni consulta el contenido de los campos. Usa Cambiar teclado antes de identificarte o pagar. Puedes desactivarlo en los ajustes del sistema en cualquier momento. Las webs se abren fuera de Mesa.
 
 ## Compilación local
 
@@ -29,6 +33,12 @@ En Windows se requiere JDK 17 y Android SDK Platform 35 con Build Tools 35.0.0. 
     .\build.ps1 -Sdk "C:\ruta\android-sdk" -Jdk "C:\ruta\jdk"
 
 La primera ejecución crea local.jks y local.pass. Guárdalos en privado para firmar futuras actualizaciones. Este repositorio excluye las claves de firma. Una compilación con una clave nueva exige desinstalar la anterior, con pérdida de los datos guardados. Conserva las claves fuera del repositorio.
+
+## Publicar una versión
+
+Incrementa versionCode y versionName en AndroidManifest.xml, guarda los cambios en main y sincroniza con GitHub. Al ejecutar build.ps1 en la copia oficial limpia con la firma original y acceso Git de escritura, se envía automáticamente cada versión nueva. Para pruebas usa el parámetro -SoloLocal. Una copia sin la clave oficial solo compila localmente.
+
+El script usa una rama temporal publicar/vX.Y con el APK. GitHub Actions comprueba la firma y la versión, publica el APK en Releases y compara la descarga con el original. Tras verificarla conserva las tres publicaciones estables de Mesa más recientes y elimina las anteriores junto con sus etiquetas. No modifica borradores ni versiones preliminares. La rama temporal se elimina al terminar correctamente. Si falla, revisa Actions antes de reintentar.
 
 La lógica y la interfaz se probaron en Chromium. La compatibilidad con los buscadores, los receptores de texto, el teclado y el proceso de compra de cada tienda queda pendiente de prueba en un teléfono real.
 

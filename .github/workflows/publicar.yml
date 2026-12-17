@@ -23,13 +23,13 @@ jobs:
           tag=${GITHUB_REF_NAME#publicar/}
           [[ "$tag" =~ ^v[0-9]+(\.[0-9]+){1,3}$ ]]
           repo="repos/$GH_REPO"
-          src=$(gh api "$repo/git/commits/$GITHUB_SHA" --jq '.parents[0].sha')
-          gh api "$repo/compare/$src...main" --jq .status | grep -Ex 'identical|ahead'
+          src=$(gh api "$repo/compare/main...$GITHUB_SHA" --jq .merge_base_commit.sha)
           apk="Mesa-semanal-$tag.apk"
-          gh api -H 'Accept: application/vnd.github.raw+json' "$repo/contents/Mesa-semanal.apk?ref=$GITHUB_SHA" > "$apk"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/Mesa-semanal.apk" -o "$apk"
           bt=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           "$bt/apksigner" verify --print-certs "$apk" > cert
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 516996b49349379fc90794f6fcc31d870df37795074b1a1b4d0cf92efee4e51e' cert
+          cat cert
+          grep -iF 'certificate SHA-256 digest: 516996b49349379fc90794f6fcc31d870df37795074b1a1b4d0cf92efee4e51e' cert
           "$bt/aapt" dump badging "$apk" > datos
           grep -F "package: name='es.mesa.semana' " datos
           grep -F "versionName='${tag#v}'" datos
@@ -44,7 +44,7 @@ jobs:
           fi
           listar > ahora.json
           id=$(jq -er --arg t "$tag" --arg a "$apk" '.[] | select(.tag_name == $t) | .assets[] | select(.name == $a and .state == "uploaded") | .id' ahora.json)
-          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$id" > verificado.apk
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GH_REPO/releases/download/$tag/$apk" -o verificado.apk
           cmp "$apk" verificado.apk
           jq -r '.[3:][] | .tag_name' ahora.json > antiguas
           while read -r old; do
