@@ -4,11 +4,11 @@ Aplicación Android para planificar 14 platos semanales sin repetir y generar la
 
 <img src="docs/vista.png" width="280" alt="Menú semanal en Android">
 
-## Mesa semanal 1.1
+## Mesa semanal 1.2
 
 [Descargar la última versión para Android](https://github.com/xclanderx/Menu-Semanal/releases/latest)
 
-Instala la 1.1 sobre la 1.0 sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
+Instala la 1.2 sobre la versión anterior sin desinstalar. A partir de la 1.1 la aplicación consulta la última versión estable al abrirse, si han pasado seis horas desde la última consulta correcta. Para comprobarla antes, toca el perfil y luego **Buscar actualizaciones**. Descarga el APK cuando quieras y ábrelo para confirmar la instalación.
 
 ## Instalación y uso
 
@@ -20,7 +20,9 @@ El menú y la lista se calculan localmente con 291 fichas de Recetas de Escánda
 
 ## Comprar
 
-Marca los productos que ya tienes. Abre Comprar en supermercado, elige la cadena y pulsa Enviar lista. El sistema intenta pasar texto directamente a la aplicación. Si no tiene receptor de texto, copia los pendientes y abre la aplicación o la web. Aceptar texto no implica que la cadena rellene el carrito.
+Marca lo que ya tienes y entra en **Comprar en supermercado**. **Compartir lista** abre el selector de Android y **Copiar lista** guarda los pendientes en el portapapeles. La opción de enviar texto directamente solo aparece cuando Android detecta que la tienda lo acepta. Aceptar texto no implica que la tienda rellene el carrito.
+
+En **Comprar por producto**, pulsa **Buscar** para abrir los resultados de Mercadona. Para las demás tiendas, **Copiar y abrir** copia el nombre del artículo y abre la aplicación o web. Pégalo en el buscador y elige el formato. Vuelve a Mesa para marcarlo. Solo se comparte el nombre del producto elegido al hacer la búsqueda.
 
 Como alternativa, activa el teclado opcional Mesa · Compra en los ajustes de Android, vuelve a Mesa y pulsa Elegir teclado. Abre la tienda. En su buscador, toca el ingrediente para escribir su nombre y buscarlo si el campo admite esa acción. En un campo de lista de varias líneas puedes insertar todos los pendientes. Revisa las coincidencias, tamaños de envase, cantidades y precios. El pedido y el pago los confirmas tú en la tienda. La disponibilidad depende de la cadena y del código postal. Lidl Plus puede servir solo para compra presencial.
 

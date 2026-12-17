@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.mesa.semana" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.mesa.semana" android:versionCode="3" android:versionName="1.2">
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
 <queries><package android:name="es.mercadona.tienda"/><package android:name="com.munrodev.crfmobile"/><package android:name="es.dia"/><package android:name="com.osp.alcampo"/><package android:name="com.tempos21.eroskiclub.pro"/><package android:name="com.elcorteingles.app"/><package android:name="com.consum"/><package android:name="com.lidl.eci.lidlplus"/></queries>

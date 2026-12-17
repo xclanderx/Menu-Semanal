@@ -19,6 +19,7 @@ public class Main extends Activity {
  static final String REPO="xclanderx/Menu-Semanal";
  protected void onResume(){
   super.onResume();
+  page.evaluateJavascript("window.refreshKeyboard && window.refreshKeyboard()",null);
   long elapsed=System.currentTimeMillis()-getSharedPreferences("mesa",0).getLong("checked",0);
   if(elapsed<0||elapsed>=6*3600000L)checkUpdate(false);
  }
@@ -83,30 +84,70 @@ public class Main extends Activity {
  private void show(Intent i){
   try{startActivity(i);}catch(Exception e){Toast.makeText(this,"No se pudo abrir la aplicación",Toast.LENGTH_SHORT).show();}
  }
+ private boolean launch(Intent i){
+  if(i==null)return false;
+  try{startActivity(i);return true;}catch(ActivityNotFoundException|SecurityException ex){return false;}
+ }
+ private void openShop(String pkg,String url){
+  if(!pkg.isEmpty()&&launch(getPackageManager().getLaunchIntentForPackage(pkg)))return;
+  show(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));
+ }
+ private Intent textIntent(String data){
+  Intent i=new Intent(Intent.ACTION_SEND).setType("text/plain");
+  i.putExtra(Intent.EXTRA_TEXT,data);
+  i.setClipData(ClipData.newPlainText("Lista de la compra",data));
+  return i;
+ }
+ private boolean putClipboard(String data){
+  try{
+   ((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Compra",data));
+   return true;
+  }catch(RuntimeException e){
+   Toast.makeText(this,"No se pudo copiar. Usa Compartir lista.",Toast.LENGTH_LONG).show();
+   return false;
+  }
+ }
  public class Bridge{
+  @JavascriptInterface public int keyboardStatus(){
+   InputMethodManager manager=(InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
+   String current=Settings.Secure.getString(getContentResolver(),Settings.Secure.DEFAULT_INPUT_METHOD);
+   for(InputMethodInfo info:manager.getEnabledInputMethodList()){
+    if(getPackageName().equals(info.getPackageName()))return info.getId().equals(current)?2:1;
+   }
+   return 0;
+  }
+  @JavascriptInterface public boolean acceptsText(String pkg){
+   return !pkg.isEmpty()&&textIntent("Compra").setPackage(pkg).resolveActivity(getPackageManager())!=null;
+  }
   @JavascriptInterface public String version(){return version;}
   @JavascriptInterface public void update(){runOnUiThread(()->checkUpdate(true));}
   @JavascriptInterface public void list(String data){getSharedPreferences("mesa",0).edit().putString("items",data).apply();}
   @JavascriptInterface public void copy(String data){runOnUiThread(()->{
-   ((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Compra",data));
-   Toast.makeText(Main.this,"Copiado",Toast.LENGTH_SHORT).show();
+   if(putClipboard(data))Toast.makeText(Main.this,"Copiado",Toast.LENGTH_SHORT).show();
   });}
   @JavascriptInterface public void keyboard(boolean setup){runOnUiThread(()->{
    if(setup)show(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
-   else ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker();
+   else {
+    ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker();
+    page.postDelayed(()->page.evaluateJavascript("window.refreshKeyboard && window.refreshKeyboard()",null),1200);
+   }
   });}
   @JavascriptInterface public void send(String data,String pkg,String url,String mode){runOnUiThread(()->{
    if(!url.startsWith("https://"))return;
-   Intent share=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,data);
-   if(mode.equals("share")){show(Intent.createChooser(share,"Enviar compra"));return;}
-   if(mode.equals("direct")){
-    share.setPackage(pkg);
-    if(share.resolveActivity(getPackageManager())!=null){show(share);return;}
-    copy(data);
-    Toast.makeText(Main.this,"Sin recepción de texto. Lista copiada para pegar en tienda.",Toast.LENGTH_LONG).show();
+   if(mode.equals("open")){openShop(pkg,url);return;}
+   if(data.trim().isEmpty()){Toast.makeText(Main.this,"No quedan productos pendientes",Toast.LENGTH_LONG).show();return;}
+   if(mode.equals("share")){show(Intent.createChooser(textIntent(data),"Compartir lista de la compra"));return;}
+   if(mode.equals("product")){
+    if(putClipboard(data))openShop(pkg,url);
+    return;
    }
-   Intent launch=pkg.isEmpty()?null:getPackageManager().getLaunchIntentForPackage(pkg);
-   show(launch==null?new Intent(Intent.ACTION_VIEW,Uri.parse(url)):launch);
+   if(mode.equals("direct")){
+    if(!pkg.isEmpty()&&launch(textIntent(data).setPackage(pkg)))return;
+    new AlertDialog.Builder(Main.this).setTitle("La tienda no ha recibido la lista")
+     .setMessage("Puedes compartirla con otra aplicación o copiar los productos uno a uno desde Mesa.")
+     .setPositiveButton("Compartir lista",(d,i)->show(Intent.createChooser(textIntent(data),"Compartir lista")))
+     .setNegativeButton("Volver",null).show();
+   }
   });}
  }
 }
